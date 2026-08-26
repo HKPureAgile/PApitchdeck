@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PureAgile · Investor Memo · August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  --color-accent-2: #a78bfa;
+  --color-accent-3: #6d28d9;
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+</style>
+<style>
+:root { --glow-rgb: 167,139,250; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { background:#0d0d11; margin:0; width: 100%; }
+body { font-family:'Inter',sans-serif; color:#f5f5f7; }
+
+.memo-page { position:relative; width:100%; min-height:100vh; overflow-x:hidden; }
+.memo-page::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-repeat:repeat; background-size:256px 256px; opacity:.03; mix-blend-mode:overlay; }
+
+.gradient-mesh { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.blob { position:absolute; border-radius:50%; filter:blur(90px); animation:float-slow 14s ease-in-out infinite; }
+.blob:nth-child(2){ animation:float-drift 18s ease-in-out infinite; }
+.blob:nth-child(3){ animation:float-slow 20s ease-in-out infinite reverse; }
+
+@keyframes float-slow { 0%{transform:translate(0,0)scale(1)} 25%{transform:translate(60px,-50px)scale(1.12)} 50%{transform:translate(-40px,40px)scale(.9)} 75%{transform:translate(50px,20px)scale(1.08)} 100%{transform:translate(0,0)scale(1)} }
+@keyframes float-drift { 0%{transform:translate(0,0)scale(1)rotate(0)} 33%{transform:translate(-50px,-60px)scale(1.15)rotate(3deg)} 66%{transform:translate(40px,30px)scale(.88)rotate(-2deg)} 100%{transform:translate(0,0)scale(1)rotate(0)} }
+@keyframes float-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+.content-wrap { position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; padding:clamp(1.5rem,4vw,4rem); }
+
+.glass-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10); backdrop-filter:blur(12px); border-radius:20px; }
+.glass-card.accent { border-color:rgba(167,139,250,.4); background:rgba(167,139,250,.07); }
+.pill-tag { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); border-radius:999px; padding:.4rem .85rem; font-size:.76rem; color:#d4d4d8; display:inline-block; }
+.text-glow { text-shadow:0 0 20px rgba(167,139,250,.45),0 0 40px rgba(167,139,250,.18); }
+.logo-hero { max-height:96px; max-width:192px; object-fit:contain; margin:0 auto 1.4rem; animation:float-y 3.5s ease-in-out infinite; filter:drop-shadow(0 0 22px rgba(167,139,250,.2)); }
+.sl { font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:#a1a1aa; margin-bottom:.6rem; }
+
+.memo-section { padding-top: clamp(2.5rem,5vw,4rem); padding-bottom: clamp(2.5rem,5vw,4rem); border-top: 1px solid rgba(255,255,255,.08); }
+.memo-section:first-of-type { border-top: none; }
+
+/* Tables */
+.fin-table-container, .price-table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; margin-top: 10px; }
+.fin-table, .price-table { width:100%; border-collapse:collapse; min-width: 450px; }
+.fin-table th, .price-table th { font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:#a1a1aa; padding:.5rem .65rem; border-bottom:1px solid rgba(255,255,255,.08); text-align:left; white-space:nowrap; }
+.fin-table td, .price-table td { padding:.55rem .65rem; font-size:.85rem; color:#d4d4d8; border-bottom:1px solid rgba(255,255,255,.04); white-space:nowrap; }
+.fin-table .purple { color:#a78bfa; font-weight:600; }
+.fin-table .green { color:#4ade80; font-weight:600; }
+.fin-table .gray { color:#a1a1aa; }
+.price-table .accent { color:#a78bfa; font-weight:600; }
+
+.adv-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:.7rem .85rem; }
+
+/* RESPONSIVE CSS */
+@media (max-width: 1024px) {
+  .grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-5 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.back-to-top { position:fixed; bottom:18px; right:18px; z-index:100; background:rgba(13,13,17,.55); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.1); color:#f5f5f7; border-radius:999px; padding:.55rem 1rem; font-size:.78rem; text-decoration:none; box-shadow:0 4px 20px rgba(0,0,0,.3); }
+.back-to-top:hover { background:rgba(167,139,250,.2); }
+</style>
+</head>
+<body>
+<div class="memo-page">
+  <div class="gradient-mesh">
+    <div class="blob" style="width:520px;height:520px;top:-120px;right:-120px;background:#ffffff;opacity:.08"></div>
+    <div class="blob" style="width:300px;height:300px;bottom:-60px;left:-40px;background:#a78bfa;opacity:.14"></div>
+    <div class="blob" style="width:240px;height:240px;top:38%;left:18%;background:#6d28d9;opacity:.12"></div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- Header / Cover -->
+    <section class="memo-section text-center">
+      <img class="logo-hero" src="PA Logo.png" alt="PureAgile logo"/>
+      <p class="text-sm tracking-[.35em] uppercase text-[#a1a1aa] mb-4">Investor Memo · August 2026</p>
+      <h1 class="font-['Manrope'] text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold tracking-tight text-[#f5f5f7]">PureAgile</h1>
+      <p class="text-[clamp(1rem,1.8vw,1.35rem)] text-[#d4d4d8] max-w-3xl mx-auto mt-4">Where humans and AI agents build software with trust &amp; confidence.</p>
+      <div class="flex justify-center gap-3 mt-8 flex-wrap">
+        <span class="pill-tag">AI-native product delivery</span>
+        <span class="pill-tag">Trust-based orchestration</span>
+        <span class="pill-tag">Human-in-the-Loop</span>
+      </div>
+      <p class="text-xs text-[#a1a1aa] mt-6">A one-page summary for potential investors. <a href="index.html" class="underline hover:text-[#a78bfa]">Back to full pitch deck →</a></p>
+    </section>
+
+    <!-- Market -->
+    <section class="memo-section">
+      <p class="sl">Why this market</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">The PM stack is being rebuilt for AI-native execution</h2>
+      <div class="grid grid-cols-3 gap-5 mb-6">
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-semibold mb-2">Large, sticky category</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">2025 global PM software spend is estimated at $9.76B, forecasting 15%+ compound growth through 2031. Workflow tools are deeply embedded and slow to switch.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-semibold mb-2">Incumbents validate AI demand</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Atlassian, Linear, Asana, and monday.com are all shipping AI capabilities. Atlassian alone reports 2.3M active AI users.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-semibold mb-2">Category gap is open</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Every existing tool was designed for humans, now retrofitting AI. PureAgile is designed from the ground up for a mixed human + AI workforce.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="glass-card p-5 text-center">
+          <div class="text-2xl font-['Manrope'] font-extrabold text-glow mb-1">$9.76B</div>
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] leading-snug">Global PM software TAM · 2025</div>
+        </div>
+        <div class="glass-card p-5 text-center">
+          <div class="text-2xl font-['Manrope'] font-extrabold text-glow mb-1">15.42%</div>
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] leading-snug">CAGR through 2031</div>
+        </div>
+        <div class="glass-card p-5 text-center">
+          <div class="text-2xl font-['Manrope'] font-extrabold text-glow mb-1">$23.1B</div>
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] leading-snug">Projected market size · 2031</div>
+        </div>
+        <div class="glass-card p-5 text-center">
+          <div class="text-2xl font-['Manrope'] font-extrabold text-glow mb-1">2.3M</div>
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] leading-snug">AI users at Atlassian alone</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-5">
+        <div class="glass-card p-5">
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] mb-2">TAM</div>
+          <div class="text-lg font-['Manrope'] font-bold text-[#a78bfa] mb-1">$9.76B (2025)</div>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Global PM software market, growing to $23.1B by 2031.</p>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] mb-2">SAM</div>
+          <div class="text-lg font-['Manrope'] font-bold text-[#a78bfa] mb-1">~$2.5B</div>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">AI-adopting software product teams (seed to Series B) running AI-assisted dev workflows.</p>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs uppercase tracking-[.15em] text-[#a1a1aa] mb-2">SOM</div>
+          <div class="text-lg font-['Manrope'] font-bold text-[#a78bfa] mb-1">$562K → $5.3M</div>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">ARR path from 3,000 paying users (2028) to 20,000 paying users (2030).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="memo-section">
+      <p class="sl">Problem</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">Execution is fragmented across tools, teams, and now agents</h2>
+      <div class="grid grid-cols-2 gap-5">
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-3 text-[#a78bfa]">Human workflow pain</h3>
+          <ul class="space-y-2 text-[#d4d4d8] text-sm leading-relaxed list-disc pl-4">
+            <li><span class="font-semibold text-[#f5f5f7]">Jira</span> is powerful but administratively heavy and complex — a high learning curve for humans, let alone AI agents.</li>
+            <li><span class="font-semibold text-[#f5f5f7]">Linear</span> is great for developers but doesn't scale as an enterprise tool.</li>
+            <li>Teams stitch specs, issues, PRs, CI/CD, and updates across 5+ disconnected tools, losing context at every seam.</li>
+          </ul>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-3 text-[#a78bfa]">AI workflow pain</h3>
+          <ul class="space-y-2 text-[#d4d4d8] text-sm leading-relaxed list-disc pl-4">
+            <li>Existing PM tools were designed for humans and retrofitted with AI, making them harder for AI to act within.</li>
+            <li>Context must be rewritten repeatedly for engineers, copilots, reviewers, and automation — compounding every sprint.</li>
+            <li>There is no default system of record for mixed human + AI execution, planning, and traceability.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution / Category -->
+    <section class="memo-section">
+      <p class="sl">Category</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-5">PureAgile is the Trust Layer for human + AI product delivery</h2>
+      <div class="grid grid-cols-2 gap-5 mb-5">
+        <div class="glass-card p-6">
+          <p class="text-[1.05rem] leading-relaxed text-[#d4d4d8] italic">"PureAgile is the secure cockpit where humans drive and AI assists — ensuring the plan and the code never drift apart."</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-sm font-semibold mb-2 text-[#a78bfa]">Human-in-the-Loop (HITL) — always</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">AI prepares, proposes, and executes within approved scope. Humans decide, approve, and direct — always. Control never leaves the human.</p>
+        </div>
+      </div>
+      <div class="glass-card accent p-5">
+        <p class="text-sm text-[#d4d4d8] leading-relaxed"><span class="font-semibold text-[#a78bfa]">MCP (Model Context Protocol)</span> is an open standard that lets PureAgile connect securely to any AI agent — Claude, GPT, Cursor, or your own — without vendor lock-in. <span class="font-semibold text-[#f5f5f7]">Bring Your Own Agent (BYOA)</span> via the PureAgile MCP Server.</p>
+      </div>
+    </section>
+
+    <!-- Product -->
+    <section class="memo-section">
+      <p class="sl">Product</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">From prototype to trusted delivery</h2>
+      <div class="grid grid-cols-2 gap-5">
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">01 · Intent Ingestion</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Converts prototypes, Slack threads, transcripts, Figma docs, and PRDs into structured, implementation-ready work items via the PureAgile MCP Server.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">02 · Autonomous Planning</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">AI breaks work into scoped tasks, estimates effort, and routes each item to the best human or AI contributor for review.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">03 · Trust &amp; Control (HITL)</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Confidence thresholds, approval gates, and escalation rules keep every decision logged, traceable, and reversible.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">04 · Delivery Visibility</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Traces every requirement from spec to PR, review, CI/CD signal, and release outcome in one execution narrative.</p>
+        </div>
+      </div>
+      <p class="text-[#a1a1aa] text-xs mt-4">Current status: Alpha live now · Beta targeted June 1, 2026 · GitHub · Slack · MCP Server</p>
+    </section>
+
+    <!-- Competitive landscape -->
+    <section class="memo-section">
+      <p class="sl">Competitive map</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">Neither incumbents nor AI coding tools own the mixed delivery layer</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="glass-card p-5">
+          <div class="text-xs uppercase tracking-[.12em] text-[#a1a1aa] mb-1">Legacy PM</div>
+          <h3 class="text-sm font-semibold mb-2">Jira / Atlassian</h3>
+          <p class="text-[#f5f5f7] text-sm font-medium">Gap: Built for humans — administratively heavy, complex, slow.</p>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs uppercase tracking-[.12em] text-[#a1a1aa] mb-1">Modern PM</div>
+          <h3 class="text-sm font-semibold mb-2">Linear · Asana · monday.com</h3>
+          <p class="text-[#f5f5f7] text-sm font-medium">Gap: No single tool bridges developers, PMs, and leadership in one AI-native layer.</p>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs uppercase tracking-[.12em] text-[#a1a1aa] mb-1">AI Coding Tools</div>
+          <h3 class="text-sm font-semibold mb-2">GitHub Copilot · Cursor · Devin</h3>
+          <p class="text-[#f5f5f7] text-sm font-medium">Gap: No PM layer, no roadmap tracking, no team governance.</p>
+        </div>
+        <div class="glass-card accent p-5">
+          <div class="text-xs uppercase tracking-[.12em] text-[#a78bfa] mb-1">PureAgile</div>
+          <h3 class="text-sm font-semibold mb-2 text-[#a78bfa]">Purpose-built for the intersection</h3>
+          <p class="text-[#a78bfa] text-sm font-semibold">Advantage: team-friendly for developers, PMs, and leadership — with AI built in, not bolted on.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beachhead -->
+    <section class="memo-section">
+      <p class="sl">Beachhead &amp; GTM</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">Built for growing teams shipping with AI</h2>
+      <div class="grid grid-cols-2 gap-5 mb-5">
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">Who we're building for</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">New and growing startups using a mix of humans and AI to build software, where developers, PMs, and leadership all need to stay aligned.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">Why they pick &amp; stay with PureAgile</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">They ship faster with AI without losing visibility or control. PureAgile becomes the team's memory, compounding trust and context every sprint.</p>
+        </div>
+      </div>
+      <div class="glass-card p-6">
+        <h3 class="text-base font-semibold mb-3">GTM approach</h3>
+        <p class="text-[#d4d4d8] text-sm leading-relaxed">Product-led growth via team invite loops and word-of-mouth advocacy, supported by content on AI governance for scaling teams. Phase 2 expands upmarket with enterprise-grade HITL governance, advanced analytics, and integrations with tools like SAP, Salesforce, and Workday.</p>
+      </div>
+    </section>
+
+    <!-- Business model -->
+    <section class="memo-section">
+      <p class="sl">Business model</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">PLG first, with a pricing ladder that scales cleanly</h2>
+      <div class="glass-card p-6">
+        <div class="price-table-container">
+          <table class="price-table">
+            <thead><tr><th>Plan</th><th>Price</th><th>Seats</th></tr></thead>
+            <tbody>
+              <tr><td>Free</td><td class="accent">$0</td><td>≤10</td></tr>
+              <tr><td>Team</td><td class="accent">$12/seat/mo</td><td>11–50</td></tr>
+              <tr><td>Business</td><td class="accent">$24/seat/mo</td><td>51–200</td></tr>
+              <tr><td>Enterprise</td><td class="accent">$40/seat/mo</td><td>200+</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moat -->
+    <section class="memo-section">
+      <p class="sl">Moat</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">Why teams stay with PureAgile</h2>
+      <div class="grid grid-cols-3 gap-5">
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">Trust Graph</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Confidence thresholds, review outcomes, and approval decisions become proprietary execution intelligence unique to each team.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">Context Graph</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">A unified, searchable history of why decisions were made — linking PRD, Slack, prototype, and code into one delivery narrative.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-base font-semibold mb-2">Workflow Lock-in</h3>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">Once planning, AI assignment, HITL review, and delivery traceability run through one layer, switching costs rise sharply.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="memo-section">
+      <p class="sl">Team</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.6rem,3vw,2.4rem)] font-bold mb-6">Built by operators who've lived the problem for 6+ years</h2>
+      <div class="grid grid-cols-2 gap-5 mb-5">
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-semibold mb-1">Apoorva Surana</h3>
+          <p class="text-[#a1a1aa] text-sm mb-2">Co-founder · CEO / CTO</p>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">6+ years in Web Security and InfoSec. Previously IAM Engineer at Pure Storage and Security Engineer at Gartner. M.S. Computer Science, NYU · BE Computer Engg, PICT Pune.</p>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-lg font-semibold mb-1">Rishie Bothra</h3>
+          <p class="text-[#a1a1aa] text-sm mb-2">Co-founder · CPO / COO</p>
+          <p class="text-[#d4d4d8] text-sm leading-relaxed">6+ years in Product Management and BI. Previously Sr. Product Manager at Databank and BI Consultant at Ellucian. M.S. Information Management, Syracuse · B.Tech, VIT Vellore.</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[.18em] text-[#a1a1aa] mb-3">Advisory Board</p>
+        <div class="grid grid-cols-5 gap-3">
+          <div class="adv-card">
+            <div class="text-sm font-semibold text-[#f5f5f7] mb-1">Nitin Jain</div>
+            <div class="text-xs text-[#a1a1aa] leading-snug">Sr. Director, Salesforce</div>
+          </div>
+          <div class="adv-card">
+            <div class="text-sm font-semibold text-[#f5f5f7] mb-1">Raghu Korrapati</div>
+            <div class="text-xs text-[#a1a1aa] leading-snug">Ex-Commissioner, Higher Education, SC</div>
+          </div>
+          <div class="adv-card">
+            <div class="text-sm font-semibold text-[#f5f5f7] mb-1">Venkatesh Gupta</div>
+            <div class="text-xs text-[#a1a1aa] leading-snug">Ex-Chairman, Cello Group</div>
+          </div>
+          <div class="adv-card">
+            <div class="text-sm font-semibold text-[#f5f5f7] mb-1">Amit Borele</div>
+            <div class="text-xs text-[#a1a1aa] leading-snug">Founder &amp; MD, EPCPROMAN Pvt Ltd</div>
+          </div>
+          <div class="adv-card">
+            <div class="text-sm font-semibold text-[#f5f5f7] mb-1">Dr. LS Bothra</div>
+            <div class="text-xs text-[#a1a1aa] leading-snug">Chairman, ARMIET College</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Ask -->
+    <section class="memo-section">
+      <p class="sl">The Ask</p>
+      <h2 class="font-['Manrope'] text-[clamp(1.8rem,3.5vw,2.6rem)] font-bold mb-6">Round structure &amp; use of funds</h2>
+      <div class="grid grid-cols-2 gap-5 mb-5">
+        <div class="glass-card p-6">
+          <h3 class="text-sm font-semibold text-[#a78bfa] mb-3">Round structure</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-[#a1a1aa]">Raising</span><span class="font-semibold text-[#f5f5f7]">$1.2M</span></div>
+            <div class="flex justify-between"><span class="text-[#a1a1aa]">Instrument</span><span class="font-semibold text-[#f5f5f7]">Post-money SAFE</span></div>
+            <div class="flex justify-between"><span class="text-[#a1a1aa]">Valuation cap</span><span class="font-semibold text-[#a78bfa]">$5M</span></div>
+            <div class="flex justify-between"><span class="text-[#a1a1aa]">Pro-rata rights</span><span class="font-semibold text-[#f5f5f7]">Yes (≥$100K)</span></div>
+          </div>
+          <div class="border-t border-[rgba(255,255,255,.08)] mt-4 pt-4">
+            <h3 class="text-sm font-semibold text-[#a78bfa] mb-3">Use of funds · 24 months</h3>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-[#d4d4d8]">Engineering &amp; Product (2 hires)</span><span class="font-semibold text-[#f5f5f7]">50% · $600K</span></div>
+              <div class="flex justify-between"><span class="text-[#d4d4d8]">LLM Infrastructure &amp; Integrations</span><span class="font-semibold text-[#f5f5f7]">33% · $400K</span></div>
+              <div class="flex justify-between"><span class="text-[#d4d4d8]">Operations &amp; GTM groundwork</span><span class="font-semibold text-[#f5f5f7]">17% · $200K</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card p-6">
+          <h3 class="text-sm font-semibold text-[#a78bfa] mb-3">5-year financial plan</h3>
+          <div class="fin-table-container">
+            <table class="fin-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Stage</th>
+                  <th>MAU</th>
+                  <th>ARR</th>
+                  <th>P&amp;L</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2026</td><td class="gray">Seed</td><td>5K</td><td class="gray">—</td><td class="gray">-$300K</td></tr>
+                <tr><td>2027</td><td class="gray">Seed</td><td>25K</td><td class="purple">$90K</td><td class="gray">-$240K</td></tr>
+                <tr><td>2028</td><td class="gray">Series A prep</td><td>100K</td><td class="purple">$562K</td><td class="green">+$48K</td></tr>
+                <tr><td>2029</td><td class="gray">Series A</td><td>250K</td><td class="purple">$2.02M</td><td class="green">+$1.09M</td></tr>
+                <tr><td>2030</td><td class="gray">Series B prep</td><td>500K</td><td class="purple">$5.33M</td><td class="green">+$3.88M</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[#a1a1aa] text-xs mt-3">Pricing: Team $12 · Business $24 · Enterprise $40 /seat/mo · BYOA via MCP Server<br/>2.5–4% free-to-paid conversion across plan horizon</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing / CTA -->
+    <section class="memo-section text-center">
+      <h2 class="font-['Manrope'] text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight mb-4">Build with confidence.</h2>
+      <p class="text-[clamp(1rem,2vw,1.2rem)] text-[#d4d4d8] max-w-2xl mx-auto mb-8">PureAgile helps human and AI engineers plan, execute, and deliver trusted products together. We're raising $1.2M to build the trust layer for the next generation of product teams.</p>
+      <div class="flex justify-center gap-4 flex-wrap mb-6">
+        <a href="https://www.pureagile.com" target="_blank" rel="noopener noreferrer" class="pill-tag" style="text-decoration:none">🌐 www.pureagile.com</a>
+        <a href="mailto:hello@pureagile.com" class="pill-tag" style="text-decoration:none">✉ hello@pureagile.com</a>
+      </div>
+      <p class="text-xs tracking-[.3em] uppercase text-[#a1a1aa]">Thank you</p>
+    </section>
+
+  </div>
+
+  <a href="index.html" class="back-to-top">↑ Full pitch deck</a>
+</div>
+</body>
+</html>
